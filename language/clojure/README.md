@@ -1,0 +1,26 @@
+# Clojure Sample
+
+Clojure consumes the Java Core classes. This is a sample, not an independent
+contract implementation. Sample source version `0.11.0` is bound to
+`SPEC_VERSION` `0.4.0` and `java/v0.27.0`; no separate package is published.
+
+- Host Core: [Java repository](https://github.com/axisvela/praxo-core-java) · [Java documentation](https://axisvela.github.io/praxo-core/languages/java/) · package `com.axisvela:praxo-core`
+- Sample mirror: [axisvela/praxo-core-clojure](https://github.com/axisvela/praxo-core-clojure) (tutorials, examples, and reference applications)
+- [`examples/`](examples/README.md): runnable sample and README.
+
+## Governance Inheritance
+
+The sample and reference application do not assemble an independent Clojure
+governance layer. They construct the Java Core `Agent`/`AgentOptions`, provide a
+fixture `Model`, tools, and a `Hook`, and set the Java Core `requirePolicy`,
+`requireToolScope`, `allowedTools`/`ToolScope`, and `maxSteps` fields. The Java
+Core enforces policy decisions, tool-scope narrowing, step limits, and denial
+codes, so the Clojure code cannot drop the require flags or widen the scope. A
+Clojure `Hook` only adds narrower application restrictions on top of that
+inherited enforcement.
+
+## Reference Applications
+
+| Application | Scope |
+| --- | --- |
+| [market-risk-review](application/market-risk-review) | Clojure market risk review; review-only with fixed fixtures and zero effectful actions. |
